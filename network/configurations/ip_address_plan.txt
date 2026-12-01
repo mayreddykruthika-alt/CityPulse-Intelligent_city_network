@@ -1,0 +1,56 @@
+
+CITYPULSE - IP ADDRESS PLAN
+===========================
+
+Network Address: 192.168.0.0/16
+
+1. HOSPITAL NETWORK
+   Network: 192.168.10.0/24
+   Router: 192.168.10.1
+   Server: 192.168.10.10
+   PC: 192.168.10.20
+
+2. POLICE STATION NETWORK
+   Network: 192.168.20.0/24
+   Router: 192.168.20.1
+   Server: 192.168.20.10
+   PC: 192.168.20.20
+
+3. FIRE DEPARTMENT NETWORK
+   Network: 192.168.30.0/24
+   Router: 192.168.30.1
+   Server: 192.168.30.10
+   PC: 192.168.30.20
+
+4. TRAFFIC CONTROL NETWORK
+   Network: 192.168.40.0/24
+   Router: 192.168.40.1
+   Server: 192.168.40.10
+   PC: 192.168.40.20
+
+5. COLLEGE NETWORK
+   Network: 192.168.50.0/24
+   Router: 192.168.50.1
+   Server: 192.168.50.10
+   PC: 192.168.50.20
+
+6. GOVERNMENT NETWORK
+   Network: 192.168.60.0/24
+   Router: 192.168.60.1
+   Server: 192.168.60.10
+   PC: 192.168.60.20
+
+CORE NETWORK
+-------------
+Core Router 1: 10.0.0.1
+Core Router 2: 10.0.0.2
+Core Router 3: 10.0.0.3
+
+NOTES
+-----
+Subnet mask for institutional networks: 255.255.255.0
+Default gateway: Each institution's router address
+DNS server: To be configured during Packet Tracer setup
+
+This is the proposed logical IP plan.
+Actual interface assignments will be finalized when the Packet Tracer topology is built.

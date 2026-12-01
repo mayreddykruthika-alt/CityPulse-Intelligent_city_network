@@ -1,0 +1,60 @@
+
+CITYPULSE - ROUTER CONFIGURATION PLAN
+=====================================
+
+PURPOSE
+-------
+Connect six institutional networks through three core routers.
+
+CORE ROUTERS
+------------
+
+CORE-1
+Connected institutions:
+- Hospital
+- Police Station
+
+CORE-2
+Connected institutions:
+- Fire Department
+- Traffic Control
+
+CORE-3
+Connected institutions:
+- College
+- Government
+
+CORE CONNECTIONS
+----------------
+CORE-1 <--> CORE-2
+CORE-2 <--> CORE-3
+CORE-1 <--> CORE-3
+
+ROUTING
+-------
+Routing algorithm used by the CityPulse application:
+Dijkstra's Shortest Path Algorithm.
+
+Proposed Packet Tracer routing:
+OSPF (Open Shortest Path First).
+
+NETWORK FAILURE SCENARIOS
+-------------------------
+1. Hospital link failure.
+2. Police Station link failure.
+3. Core-1 to Core-2 link failure.
+4. Core-2 to Core-3 link failure.
+5. Congestion on the traffic control network.
+
+RECOVERY PLAN
+-------------
+1. Detect the failed link.
+2. Mark the failed link as unavailable.
+3. Calculate an alternate route.
+4. Verify that the alternate path exists.
+5. Record the recovery event.
+
+IMPORTANT
+---------
+This file is a configuration plan, not a completed router configuration.
+Actual Cisco interface commands will be added after the Packet Tracer topology is created.
