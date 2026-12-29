@@ -1,0 +1,15 @@
+enable
+configure terminal
+ip access-list extended COLLEGE-IN
+permit icmp 10.5.0.0 0.0.0.255 any echo-reply
+deny ip 10.5.0.0 0.0.0.255 10.1.0.0 0.0.0.255
+deny ip 10.5.0.0 0.0.0.255 10.2.0.0 0.0.0.255
+deny ip 10.5.0.0 0.0.0.255 10.3.0.0 0.0.0.255
+deny ip 10.5.0.0 0.0.0.255 10.99.0.0 0.0.255.255
+permit ip any any
+exit
+interface GigabitEthernet0/2.50
+ip access-group COLLEGE-IN in
+exit
+end
+write memory

@@ -1,0 +1,57 @@
+enable
+configure terminal
+no ip domain-lookup
+interface Loopback0
+description OSPF-router-id
+ip address 10.255.0.2 255.255.255.255
+exit
+interface GigabitEthernet0/0
+description LINK-to-Core-1
+ip address 10.254.0.2 255.255.255.252
+ip ospf network point-to-point
+ip ospf cost 20
+no shutdown
+exit
+interface GigabitEthernet0/1
+description LINK-to-Core-3
+ip address 10.254.0.5 255.255.255.252
+ip ospf network point-to-point
+ip ospf cost 20
+no shutdown
+exit
+interface GigabitEthernet0/2
+description TRUNK-to-SW-FIRE-TRAF
+no ip address
+no shutdown
+exit
+interface GigabitEthernet0/2.30
+description FIRE
+encapsulation dot1Q 30
+ip address 10.3.0.1 255.255.255.0
+ip helper-address 10.7.0.10
+exit
+interface GigabitEthernet0/2.40
+description TRAFFIC
+encapsulation dot1Q 40
+ip address 10.4.0.1 255.255.255.0
+ip helper-address 10.7.0.10
+exit
+interface GigabitEthernet0/2.70
+description NOC
+encapsulation dot1Q 70
+ip address 10.7.0.1 255.255.255.0
+exit
+interface GigabitEthernet0/2.99
+description MGMT
+encapsulation dot1Q 99 native
+ip address 10.99.2.1 255.255.255.0
+exit
+router ospf 1
+router-id 10.255.0.2
+passive-interface default
+no passive-interface GigabitEthernet0/0
+no passive-interface GigabitEthernet0/1
+network 10.0.0.0 0.255.255.255 area 0
+exit
+end
+write memory

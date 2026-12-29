@@ -1,0 +1,32 @@
+enable
+configure terminal
+vlan 50
+name COLLEGE
+vlan 60
+name GOVERNMENT
+vlan 99
+name MGMT
+exit
+interface GigabitEthernet0/1
+description TRUNK-to-Core-3
+switchport mode trunk
+switchport trunk native vlan 99
+switchport trunk allowed vlan 50,60,99
+exit
+interface FastEthernet0/1
+description COLL-PC
+switchport mode access
+switchport access vlan 50
+exit
+interface FastEthernet0/2
+description GOV-PC
+switchport mode access
+switchport access vlan 60
+exit
+interface vlan 99
+ip address 10.99.3.2 255.255.255.0
+no shutdown
+exit
+ip default-gateway 10.99.3.1
+end
+write memory

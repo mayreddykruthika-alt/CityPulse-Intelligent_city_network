@@ -1,3 +1,5 @@
+import { BACKEND_URL } from "../services/api";
+
 
 export default function SettingsPage() {
   return (
@@ -15,7 +17,7 @@ export default function SettingsPage() {
       </div>
       <div className="settings-row">
         <span>Backend API</span>
-        <strong>http://127.0.0.1:8000</strong>
+        <strong>{BACKEND_URL}</strong>
       </div>
       <div className="settings-row">
         <span>Database</span>

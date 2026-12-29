@@ -1,0 +1,52 @@
+enable
+configure terminal
+no ip domain-lookup
+interface Loopback0
+description OSPF-router-id
+ip address 10.255.0.3 255.255.255.255
+exit
+interface GigabitEthernet0/0
+description LINK-to-Core-2
+ip address 10.254.0.6 255.255.255.252
+ip ospf network point-to-point
+ip ospf cost 20
+no shutdown
+exit
+interface GigabitEthernet0/1
+description STANDBY-LINK-to-Core-1
+ip address 10.254.0.10 255.255.255.252
+ip ospf network point-to-point
+ip ospf cost 50
+shutdown
+exit
+interface GigabitEthernet0/2
+description TRUNK-to-SW-COLL-GOV
+no ip address
+no shutdown
+exit
+interface GigabitEthernet0/2.50
+description COLLEGE
+encapsulation dot1Q 50
+ip address 10.5.0.1 255.255.255.0
+ip helper-address 10.7.0.10
+exit
+interface GigabitEthernet0/2.60
+description GOVERNMENT
+encapsulation dot1Q 60
+ip address 10.6.0.1 255.255.255.0
+ip helper-address 10.7.0.10
+exit
+interface GigabitEthernet0/2.99
+description MGMT
+encapsulation dot1Q 99 native
+ip address 10.99.3.1 255.255.255.0
+exit
+router ospf 1
+router-id 10.255.0.3
+passive-interface default
+no passive-interface GigabitEthernet0/0
+no passive-interface GigabitEthernet0/1
+network 10.0.0.0 0.255.255.255 area 0
+exit
+end
+write memory

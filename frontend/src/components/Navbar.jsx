@@ -1,3 +1,5 @@
+import { ConnectionPill } from "./ui";
+
 
 export default function Navbar({ activePage }) {
   return (
@@ -8,10 +10,7 @@ export default function Navbar({ activePage }) {
       </div>
 
       <div className="navbar-right">
-        <span className="live-indicator">
-          <span className="online-dot"></span>
-          System Online
-        </span>
+        <ConnectionPill />
         <div className="profile">CP</div>
       </div>
     </header>

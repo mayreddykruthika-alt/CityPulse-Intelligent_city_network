@@ -1,0 +1,15 @@
+! Run on all 3 routers and all 3 switches.
+! Replace DEVICE_PASSWORD with a lab-only password. Do not save the real value in this file.
+enable
+configure terminal
+ip domain-name citypulse.local
+username cpadmin privilege 15 secret DEVICE_PASSWORD
+enable secret DEVICE_PASSWORD
+crypto key generate rsa
+! (answer the modulus question with 1024)
+line vty 0 4
+login local
+transport input ssh telnet
+exit
+end
+write memory

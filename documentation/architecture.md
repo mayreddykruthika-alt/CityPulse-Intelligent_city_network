@@ -1,6 +1,9 @@
 
 # CityPulse System Architecture
 
+> Sections 1-5 describe the first prototype. The integrated system as built is described in
+> the project README, `00_phase0_findings_and_design.md` (section 7) and `integration_findings.md`.
+
 ## 1. Overview
 
 CityPulse follows a layered architecture consisting of the network simulation layer, monitoring layer, analysis layer, routing layer, backend API, database and frontend dashboard.

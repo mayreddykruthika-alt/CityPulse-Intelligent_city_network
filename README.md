@@ -1,119 +1,126 @@
-
 # CityPulse
 
-## Intelligent City-Wide Network Management and Self-Healing Communication System
+## Intelligent City Network Resilience and Traffic Management
 
-CityPulse is a smart-city network management platform designed to monitor network performance, detect failures and congestion, calculate alternate routes and display network conditions through a centralized dashboard.
+CityPulse monitors a smart-city network built in Cisco Packet Tracer, detects failures,
+explains the likely cause, recommends a recovery and verifies that it worked.
 
-## Project Features
+Institutions: Hospital, Police, Fire, Traffic Control, College, Government (plus a NOC).
 
-- Network device monitoring.
-- Latency and packet loss measurement.
-- Bandwidth and traffic utilization monitoring.
-- Network congestion detection.
-- Network failure detection.
-- Shortest-path calculation.
-- Alternate route calculation.
-- Simulated network recovery.
-- Incident and recovery logging.
-- Centralized React dashboard.
+## What it does
 
-## Smart City Institutions
+1. **Network awareness** - live device and host status, zones, topology map.
+2. **Traffic priority** - four classes, matching the QoS policy on the routers.
+3. **Mobility** - detects the ambulance moving and checks its new address and connectivity.
+4. **Path intelligence** - weighted Dijkstra, alternatives, bottlenecks, live path trace.
+5. **Incidents** - detection, timeline and root-cause explanation.
+6. **Recovery** - recommends the standby link and verifies the result.
 
-1. Hospital
-2. Police Station
-3. Fire Department
-4. Traffic Control
-5. College
-6. Government
+## What is real and what is not
 
-## Technology Stack
-
-| Component | Technology |
+| Item | Source |
 |---|---|
-| Network Simulation | Cisco Packet Tracer |
-| Backend | Python, FastAPI |
-| Frontend | React, Vite |
-| Database | SQLite |
-| Database Toolkit | SQLAlchemy |
-| Routing | NetworkX |
-| Packet Analysis | Scapy |
-| System Monitoring | psutil |
-| Charts | Recharts |
+| Device and host reachability, addresses, switch ports, path trace | **Live** from the Packet Tracer Network Controller |
+| Link up/down state and root cause | **Inferred** from reachability and the network design |
+| Latency, utilization, loss, congestion, bandwidth allocation | **Simulated** (typed into the dashboard; Packet Tracer does not provide them) |
+| Router reconfiguration | **Manual**: CityPulse shows the commands, a person types them |
+| Router QoS | Configured on the routers; class matching checked, congestion not tested in Packet Tracer |
 
-## Project Structure
+## How it fits together
 
-- backend: API, monitoring, analysis, routing and database.
-- frontend: React dashboard and components.
-- network: Packet Tracer topology and scenarios.
-- database: SQLite database.
-- documentation: Project documentation.
-- testing: Automated tests.
-
-## Backend Setup
-
-Open a terminal inside the backend folder.
-
-Activate the virtual environment:
-
-```powershell
-.\venv\Scripts\Activate.ps1
+```
+Packet Tracer (NOC-CTRL controller, port 58000)
+   -> FastAPI backend (reads every 5 s, port 8000) -> SQLite (database/citypulse.db)
+   -> React dashboard (port 5173)
 ```
 
-Install dependencies if required:
+## Requirements
 
-```powershell
-python -m pip install -r requirements.txt
+- Cisco Packet Tracer 9.0.1
+- Python 3.12 (the version used in testing)
+- Node.js 20 or newer
+- Network file: `network/packet_tracer/citypulse_network.pkt`
+
+## Setup on macOS
+
+From the project folder:
+
+```bash
+python3.12 -m venv backend/venv
+backend/venv/bin/python -m pip install -r backend/requirements.txt
+cp backend/.env.example backend/.env
+npm --prefix frontend install
 ```
 
-Start the backend:
+## Setup on Windows (PowerShell)
+
+From the project folder. Do not copy `backend\venv` or `frontend\node_modules` from a Mac.
 
 ```powershell
-python -m uvicorn app.main:app --reload
+py -3.12 -m venv backend\venv
+backend\venv\Scripts\python -m pip install -r backend\requirements.txt
+copy backend\.env.example backend\.env
+npm --prefix frontend install
 ```
 
-Backend address:
+## Connect Packet Tracer
 
-http://127.0.0.1:8000
+1. Open `citypulse_network.pkt` and wait for the links to turn green.
+2. Click **NOC-CTRL > Config > Controller** (under REAL WORLD) and tick **Access Enabled** (port 58000).
+3. Put that controller's username and password in `backend/.env`
+   (`PT_CONTROLLER_USERNAME`, `PT_CONTROLLER_PASSWORD`). Never commit this file.
 
-API documentation:
+## Run (two terminals)
 
-http://127.0.0.1:8000/docs
+Backend, macOS:
 
-## Frontend Setup
+```bash
+backend/venv/bin/python -m uvicorn app.main:app --app-dir backend --port 8000
+```
 
-Open another terminal inside the frontend folder.
-
-Install dependencies:
+Backend, Windows:
 
 ```powershell
-npm install
+backend\venv\Scripts\python -m uvicorn app.main:app --app-dir backend --port 8000
 ```
 
-Start the development server:
+Dashboard (both):
 
-```powershell
-npm run dev
+```bash
+npm --prefix frontend run dev
 ```
 
-Frontend address:
+Open http://localhost:5173. The top bar should say **Packet Tracer: Connected**.
+API documentation: http://127.0.0.1:8000/docs
 
-http://localhost:5173
+## Tests
 
-## Running Tests
-
-Open a terminal in the project root and run:
-
-```powershell
-python -m pytest testing -v
+```bash
+backend/venv/bin/python -m pytest testing
 ```
 
-## Current Implementation Scope
+On Windows use `backend\venv\Scripts\python -m pytest testing`.
+Demonstration scenarios and their results: `documentation/test_scenarios.md`.
 
-The initial version focuses on the backend API, dashboard, monitoring modules, graph-based routing and simulated recovery.
+## Troubleshooting
 
-Cisco Packet Tracer integration, live packet monitoring, real-time device measurements and actual router reconfiguration will be developed and tested progressively.
+| Dashboard says | Do this |
+|---|---|
+| Backend Offline | Start the backend. |
+| Disconnected | Open the .pkt file and tick Access Enabled on NOC-CTRL. |
+| Authentication Failed | Fix the username or password in `backend/.env`, restart the backend. |
+| Synchronization Error | See the System Logs page. |
 
-## Project Goal
+A change in Packet Tracer appears after the controller notices it plus a 20 second settling
+time (`PT_SETTLE_SECONDS`), so allow up to a minute.
 
-To improve visibility and reliability of communication networks connecting essential smart-city institutions.
+## Limits
+
+- Runs on one computer; there is no login on the dashboard.
+- The controller lists routers as "Unsupported"; only their reachability is used.
+- Reachability alone cannot always separate a broken link from a dead router; CityPulse says so.
+
+## Project structure
+
+`backend` (API, engine, integration), `frontend` (dashboard), `network` (Packet Tracer file and
+device configurations), `database` (SQLite), `documentation`, `testing`.
