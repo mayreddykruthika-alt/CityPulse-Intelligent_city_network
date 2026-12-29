@@ -1,0 +1,47 @@
+configure terminal
+ip access-list extended QOS-EMERGENCY
+permit ip 10.1.0.0 0.0.0.255 any
+permit ip 10.2.0.0 0.0.0.255 any
+permit ip 10.3.0.0 0.0.0.255 any
+permit ip any 10.1.0.0 0.0.0.255
+permit ip any 10.2.0.0 0.0.0.255
+permit ip any 10.3.0.0 0.0.0.255
+exit
+ip access-list extended QOS-INSTITUTIONAL
+permit ip 10.4.0.0 0.0.0.255 any
+permit ip 10.6.0.0 0.0.0.255 any
+permit ip any 10.4.0.0 0.0.0.255
+permit ip any 10.6.0.0 0.0.0.255
+exit
+ip access-list extended QOS-NORMAL
+permit ip 10.5.0.0 0.0.0.255 any
+permit ip any 10.5.0.0 0.0.0.255
+exit
+class-map match-any EMERGENCY
+match access-group name QOS-EMERGENCY
+exit
+class-map match-any INSTITUTIONAL
+match access-group name QOS-INSTITUTIONAL
+exit
+class-map match-any NORMAL
+match access-group name QOS-NORMAL
+exit
+policy-map CITY-QOS
+class EMERGENCY
+priority percent 30
+class INSTITUTIONAL
+bandwidth percent 25
+class NORMAL
+bandwidth percent 15
+class class-default
+fair-queue
+exit
+exit
+interface GigabitEthernet0/0
+service-policy output CITY-QOS
+exit
+interface GigabitEthernet0/1
+service-policy output CITY-QOS
+exit
+end
+write memory

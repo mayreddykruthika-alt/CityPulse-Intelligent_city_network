@@ -1,51 +1,73 @@
-
-import { useEffect, useState } from "react";
-import { getDevices } from "../services/api";
+import { useState } from "react";
+import { addDevice, deleteDevice, errorText, getDevices, getTopology } from "../services/api";
+import { useApi, useLive } from "../live/LiveContext";
 import StatusBadge from "../components/StatusBadge";
+import { Card, ErrorNote, Table, useDataSource } from "../components/ui";
+
+const BLANK = { name: "", device_type: "", institution: "", ip_address: "" };
+const FIELDS = { name: "Name", device_type: "Type", institution: "Institution", ip_address: "IP Address" };
 
 export default function DeviceMonitoring() {
-  const [devices, setDevices] = useState([]);
+  const devices = useApi(getDevices);
+  const topology = useApi(getTopology);
+  const { bump } = useLive();
+  const [form, setForm] = useState(BLANK);
   const [error, setError] = useState("");
+  const monitored = new Set((topology.data?.nodes || []).map((n) => n.id));
 
-  useEffect(() => {
-    getDevices()
-      .then((response) => setDevices(Array.isArray(response.data) ? response.data : []))
-      .catch(() => setError("Could not load devices."));
-  }, []);
+  async function run(action) {
+    try {
+      await action();
+      setError("");
+      bump();
+      return true;
+    } catch (problem) {
+      setError(errorText(problem));
+      return false;
+    }
+  }
+
+  async function register(event) {
+    event.preventDefault();
+    if (await run(() => addDevice(form))) setForm(BLANK);
+  }
+
+  function remove(device) {
+    if (window.confirm(`Delete "${device.name}" from the CityPulse database?`)) {
+      run(() => deleteDevice(device.id));
+    }
+  }
 
   return (
-    <section className="content-card">
-      <h2>Device Monitoring</h2>
-      <p className="section-description">Registered devices across institutions</p>
+    <>
+      <Card title="Device Management" description="Devices across institutions" badge={useDataSource()}>
+        <ErrorNote text={devices.error || error} />
+        <Table
+          head={["Name", "Type", "Institution", "IP Address", "Status", ""]}
+          empty="No devices registered yet."
+          rows={(devices.data || []).map((d) => [
+            d.name, d.device_type, d.institution, d.ip_address,
+            <StatusBadge status={d.status} />,
+            monitored.has(d.name)
+              ? <small>monitored</small>
+              : <button className="secondary-button" onClick={() => remove(d)}>Delete</button>,
+          ])}
+        />
+      </Card>
 
-      {error && <p className="error-message">{error}</p>}
-
-      <div className="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Type</th>
-              <th>Institution</th>
-              <th>IP Address</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {devices.map((device) => (
-              <tr key={device.id}>
-                <td>{device.name}</td>
-                <td>{device.device_type}</td>
-                <td>{device.institution}</td>
-                <td>{device.ip_address}</td>
-                <td><StatusBadge status={device.status} /></td>
-              </tr>
+      <Card title="Register a device" description="A record only. Devices added by hand are not monitored, so their status stays Unknown.">
+        <form onSubmit={register}>
+          <div className="route-form">
+            {Object.entries(FIELDS).map(([key, label]) => (
+              <label key={key}>
+                {label}
+                <input required value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
+              </label>
             ))}
-          </tbody>
-        </table>
-      </div>
-
-      {!devices.length && !error && <p className="empty-message">No devices registered yet.</p>}
-    </section>
+          </div>
+          <button className="primary-button">Add device</button>
+        </form>
+      </Card>
+    </>
   );
 }

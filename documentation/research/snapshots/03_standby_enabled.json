@@ -1,0 +1,360 @@
+{
+ "taken_at": "2026-12-07T18:21:53.650344+00:00",
+ "network-device": {
+  "response": [
+   {
+    "collectionStatus": "Managed",
+    "connectedInterfaceName": [
+     "FastEthernet0",
+     "FastEthernet0",
+     "FastEthernet0",
+     "GigabitEthernet0/2"
+    ],
+    "connectedNetworkDeviceIpAddress": [
+     "10.1.0.100",
+     "10.2.0.100",
+     "10.1.0.101",
+     ""
+    ],
+    "connectedNetworkDeviceName": [
+     "HOSP-PC",
+     "POL-PC",
+     "AMB-01",
+     "Core-1"
+    ],
+    "errorDescription": "",
+    "globalCredentialId": "9576adaf-5d7a-4cae-97ea-9c12f39645cb",
+    "hostname": "SW-HOSP-POL",
+    "id": "CAT1010NP0G-uuid",
+    "interfaceCount": "28",
+    "inventoryStatusDetail": "Managed",
+    "lastUpdateTime": "11",
+    "lastUpdated": "2026-12-07 05:03:52",
+    "macAddress": "0001.C9B2.E43C",
+    "managementIpAddress": "10.99.1.2",
+    "platformId": "2960",
+    "productId": "2960-24TT",
+    "reachabilityFailureReason": "",
+    "reachabilityStatus": "Reachable",
+    "serialNumber": "CAT1010NP0G-",
+    "softwareVersion": "12.2",
+    "type": "Switch",
+    "upTime": "3 hours, 27 minutes, 31 seconds"
+   },
+   {
+    "collectionStatus": "Unsupported",
+    "errorDescription": "",
+    "globalCredentialId": "9576adaf-5d7a-4cae-97ea-9c12f39645cb",
+    "id": "FTX15245D2R-uuid",
+    "interfaceCount": "8",
+    "inventoryStatusDetail": "Unsupported",
+    "ipAddresses": [
+     "10.254.0.1",
+     "10.254.0.9"
+    ],
+    "lastUpdateTime": "11",
+    "lastUpdated": "2026-12-07 05:03:52",
+    "macAddress": "0003.E4D1.0461",
+    "managementIpAddress": "10.255.0.1",
+    "platformId": "",
+    "productId": "",
+    "reachabilityFailureReason": "NOT_VALIDATED",
+    "reachabilityStatus": "Reachable",
+    "serialNumber": "",
+    "type": "",
+    "upTime": ""
+   },
+   {
+    "collectionStatus": "Unsupported",
+    "errorDescription": "",
+    "globalCredentialId": "9576adaf-5d7a-4cae-97ea-9c12f39645cb",
+    "id": "FTX1524KPC5-uuid",
+    "interfaceCount": "9",
+    "inventoryStatusDetail": "Unsupported",
+    "ipAddresses": [
+     "10.254.0.2",
+     "10.254.0.5"
+    ],
+    "lastUpdateTime": "11",
+    "lastUpdated": "2026-12-07 05:03:52",
+    "macAddress": "0001.4378.CCD5",
+    "managementIpAddress": "10.255.0.2",
+    "platformId": "",
+    "productId": "",
+    "reachabilityFailureReason": "NOT_VALIDATED",
+    "reachabilityStatus": "Reachable",
+    "serialNumber": "",
+    "type": "",
+    "upTime": ""
+   },
+   {
+    "collectionStatus": "Unsupported",
+    "errorDescription": "",
+    "globalCredentialId": "9576adaf-5d7a-4cae-97ea-9c12f39645cb",
+    "id": "FTX15247054-uuid",
+    "interfaceCount": "8",
+    "inventoryStatusDetail": "Unsupported",
+    "ipAddresses": [
+     "10.254.0.6",
+     "10.254.0.10"
+    ],
+    "lastUpdateTime": "11",
+    "lastUpdated": "2026-12-07 05:03:52",
+    "macAddress": "0060.3E77.CD33",
+    "managementIpAddress": "10.255.0.3",
+    "platformId": "",
+    "productId": "",
+    "reachabilityFailureReason": "NOT_VALIDATED",
+    "reachabilityStatus": "Reachable",
+    "serialNumber": "",
+    "type": "",
+    "upTime": ""
+   },
+   {
+    "collectionStatus": "Managed",
+    "connectedInterfaceName": [
+     "FastEthernet0",
+     "FastEthernet0",
+     "FastEthernet0",
+     "GigabitEthernet0",
+     "FastEthernet0",
+     "GigabitEthernet0/2"
+    ],
+    "connectedNetworkDeviceIpAddress": [
+     "10.3.0.100",
+     "10.4.0.100",
+     "10.7.0.10",
+     "10.7.0.20",
+     "10.7.0.100",
+     ""
+    ],
+    "connectedNetworkDeviceName": [
+     "FIRE-PC",
+     "TRAF-PC",
+     "NOC-SRV",
+     "NetworkController",
+     "NOC-PC",
+     "Core-2"
+    ],
+    "errorDescription": "",
+    "globalCredentialId": "9576adaf-5d7a-4cae-97ea-9c12f39645cb",
+    "hostname": "SW-FIRE-TRAF",
+    "id": "CAT1010W11Q-uuid",
+    "interfaceCount": "28",
+    "inventoryStatusDetail": "Managed",
+    "lastUpdateTime": "11",
+    "lastUpdated": "2026-12-07 05:03:52",
+    "macAddress": "0003.E425.7E84",
+    "managementIpAddress": "10.99.2.2",
+    "platformId": "2960",
+    "productId": "2960-24TT",
+    "reachabilityFailureReason": "",
+    "reachabilityStatus": "Reachable",
+    "serialNumber": "CAT1010W11Q-",
+    "softwareVersion": "12.2",
+    "type": "Switch",
+    "upTime": "3 hours, 27 minutes, 31 seconds"
+   },
+   {
+    "collectionStatus": "Managed",
+    "connectedInterfaceName": [
+     "FastEthernet0",
+     "FastEthernet0",
+     "GigabitEthernet0/2"
+    ],
+    "connectedNetworkDeviceIpAddress": [
+     "10.5.0.100",
+     "10.6.0.100",
+     ""
+    ],
+    "connectedNetworkDeviceName": [
+     "COLL-PC",
+     "GOV-PC",
+     "Core-3"
+    ],
+    "errorDescription": "",
+    "globalCredentialId": "9576adaf-5d7a-4cae-97ea-9c12f39645cb",
+    "hostname": "SW-COLL-GOV",
+    "id": "CAT1010MRER-uuid",
+    "interfaceCount": "28",
+    "inventoryStatusDetail": "Managed",
+    "lastUpdateTime": "11",
+    "lastUpdated": "2026-12-07 05:03:52",
+    "macAddress": "00E0.8F85.DEB3",
+    "managementIpAddress": "10.99.3.2",
+    "platformId": "2960",
+    "productId": "2960-24TT",
+    "reachabilityFailureReason": "",
+    "reachabilityStatus": "Reachable",
+    "serialNumber": "CAT1010MRER-",
+    "softwareVersion": "12.2",
+    "type": "Switch",
+    "upTime": "3 hours, 27 minutes, 31 seconds"
+   }
+  ],
+  "version": "1.0"
+ },
+ "host": {
+  "response": [
+   {
+    "connectedAPMacAddress": "",
+    "connectedAPName": "",
+    "connectedInterfaceName": "FastEthernet0/3",
+    "connectedNetworkDeviceIpAddress": "10.99.1.2",
+    "connectedNetworkDeviceName": "SW-HOSP-POL",
+    "hostIp": "10.1.0.101",
+    "hostMac": "0001.966C.1E6D",
+    "hostName": "AMB-01",
+    "hostType": "Laptop",
+    "id": "PTT0810NJVJuuid",
+    "lastUpdated": "2026-12-07 05:03:51",
+    "pingStatus": "SUCCESS"
+   },
+   {
+    "connectedAPMacAddress": "",
+    "connectedAPName": "",
+    "connectedInterfaceName": "FastEthernet0/1",
+    "connectedNetworkDeviceIpAddress": "10.99.1.2",
+    "connectedNetworkDeviceName": "SW-HOSP-POL",
+    "hostIp": "10.1.0.100",
+    "hostMac": "0030.A316.DC77",
+    "hostName": "HOSP-PC",
+    "hostType": "Pc",
+    "id": "PTT0810T205uuid",
+    "lastUpdated": "2026-12-07 05:03:51",
+    "pingStatus": "SUCCESS"
+   },
+   {
+    "connectedAPMacAddress": "",
+    "connectedAPName": "",
+    "connectedInterfaceName": "FastEthernet0/2",
+    "connectedNetworkDeviceIpAddress": "10.99.1.2",
+    "connectedNetworkDeviceName": "SW-HOSP-POL",
+    "hostIp": "10.2.0.100",
+    "hostMac": "0003.E481.75B9",
+    "hostName": "POL-PC",
+    "hostType": "Pc",
+    "id": "PTT08100L7Auuid",
+    "lastUpdated": "2026-12-07 05:03:51",
+    "pingStatus": "SUCCESS"
+   },
+   {
+    "connectedAPMacAddress": "",
+    "connectedAPName": "",
+    "connectedInterfaceName": "FastEthernet0/6",
+    "connectedNetworkDeviceIpAddress": "10.99.2.2",
+    "connectedNetworkDeviceName": "SW-FIRE-TRAF",
+    "hostIp": "10.7.0.100",
+    "hostMac": "000A.41DA.58C3",
+    "hostName": "NOC-PC",
+    "hostType": "Pc",
+    "id": "PTT0810B6RUuuid",
+    "lastUpdated": "2026-12-07 05:03:51",
+    "pingStatus": "SUCCESS"
+   },
+   {
+    "connectedAPMacAddress": "",
+    "connectedAPName": "",
+    "connectedInterfaceName": "FastEthernet0/2",
+    "connectedNetworkDeviceIpAddress": "10.99.3.2",
+    "connectedNetworkDeviceName": "SW-COLL-GOV",
+    "hostIp": "10.6.0.100",
+    "hostMac": "0001.428C.ADDE",
+    "hostName": "GOV-PC",
+    "hostType": "Pc",
+    "id": "PTT0810U9B7uuid",
+    "lastUpdated": "2026-12-07 05:03:51",
+    "pingStatus": "SUCCESS"
+   },
+   {
+    "connectedAPMacAddress": "",
+    "connectedAPName": "",
+    "connectedInterfaceName": "FastEthernet0/1",
+    "connectedNetworkDeviceIpAddress": "10.99.3.2",
+    "connectedNetworkDeviceName": "SW-COLL-GOV",
+    "hostIp": "10.5.0.100",
+    "hostMac": "0030.F2AB.0D5B",
+    "hostName": "COLL-PC",
+    "hostType": "Pc",
+    "id": "PTT0810H3D1uuid",
+    "lastUpdated": "2026-12-07 05:03:51",
+    "pingStatus": "SUCCESS"
+   },
+   {
+    "connectedAPMacAddress": "",
+    "connectedAPName": "",
+    "connectedInterfaceName": "FastEthernet0/4",
+    "connectedNetworkDeviceIpAddress": "10.99.2.2",
+    "connectedNetworkDeviceName": "SW-FIRE-TRAF",
+    "hostIp": "10.7.0.10",
+    "hostMac": "0090.2B2C.6AB6",
+    "hostName": "NOC-SRV",
+    "hostType": "Server",
+    "id": "PTT08109888uuid",
+    "lastUpdated": "2026-12-07 05:03:51",
+    "pingStatus": "SUCCESS"
+   },
+   {
+    "connectedAPMacAddress": "",
+    "connectedAPName": "",
+    "connectedInterfaceName": "FastEthernet0/2",
+    "connectedNetworkDeviceIpAddress": "10.99.2.2",
+    "connectedNetworkDeviceName": "SW-FIRE-TRAF",
+    "hostIp": "10.4.0.100",
+    "hostMac": "0090.2B73.4DA6",
+    "hostName": "TRAF-PC",
+    "hostType": "Pc",
+    "id": "PTT0810DBIJuuid",
+    "lastUpdated": "2026-12-07 05:03:51",
+    "pingStatus": "SUCCESS"
+   },
+   {
+    "connectedAPMacAddress": "",
+    "connectedAPName": "",
+    "connectedInterfaceName": "FastEthernet0/1",
+    "connectedNetworkDeviceIpAddress": "10.99.2.2",
+    "connectedNetworkDeviceName": "SW-FIRE-TRAF",
+    "hostIp": "10.3.0.100",
+    "hostMac": "0003.E442.09E8",
+    "hostName": "FIRE-PC",
+    "hostType": "Pc",
+    "id": "PTT0810918Buuid",
+    "lastUpdated": "2026-12-07 05:03:51",
+    "pingStatus": "SUCCESS"
+   }
+  ],
+  "version": "1.0"
+ },
+ "topology/physical-topology": {
+  "response": {
+   "links": [],
+   "nodes": [
+    {
+     "id": "CAT1010NP0G-uuid",
+     "x": 290,
+     "y": 206
+    },
+    {
+     "id": "CAT1010W11Q-uuid",
+     "x": 720,
+     "y": 281
+    },
+    {
+     "id": "CAT1010MRER-uuid",
+     "x": 1138,
+     "y": 202
+    }
+   ]
+  },
+  "version": "1.0"
+ },
+ "network-health": {
+  "healthyClient": "100",
+  "healthyNetworkDevice": "100",
+  "numApplicationPolicies": "0",
+  "numLicensedRouters": "0",
+  "numLicensedSwitches": "3",
+  "numNetworkDevices": "6",
+  "numUnreachable": "0"
+ }
+}

@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
 from app.database.models import Incident
+from app.services.monitoring_pipeline import close_incident
 
 router = APIRouter()
 
@@ -53,8 +54,11 @@ def resolve_incident(
             detail="Incident not found"
         )
 
-    incident.status = "Resolved"
-    db.commit()
+    if incident.kind and incident.kind != "link_degraded" and incident.status != "Resolved":
+        close_incident(db, incident_id)
+    else:
+        incident.status = "Resolved"
+        db.commit()
     db.refresh(incident)
 
     return {

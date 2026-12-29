@@ -1,4 +1,5 @@
 
+import os
 from pathlib import Path
 
 from sqlalchemy import create_engine
@@ -8,7 +9,8 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 # Store the database inside the project's database folder
-DATABASE_PATH = PROJECT_ROOT / "database" / "citypulse.db"
+DATABASE_PATH = Path(os.environ.get("CITYPULSE_DB_PATH")
+                     or PROJECT_ROOT / "database" / "citypulse.db")
 
 # Create the database folder if it does not exist
 DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)

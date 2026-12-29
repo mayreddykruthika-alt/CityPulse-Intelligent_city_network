@@ -37,7 +37,7 @@ export default function RouteOptimization() {
     <section className="content-card">
       <h2>Route Optimization</h2>
       <p className="section-description">
-        Find a shortest path or simulate a link failure.
+        Demo on a simplified static graph, not live data. For the real network use Path Intelligence.
       </p>
 
       <div className="route-form">

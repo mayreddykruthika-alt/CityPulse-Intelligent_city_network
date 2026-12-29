@@ -1,0 +1,39 @@
+enable
+configure terminal
+vlan 30
+name FIRE
+vlan 40
+name TRAFFIC
+vlan 70
+name NOC
+vlan 99
+name MGMT
+exit
+interface GigabitEthernet0/1
+description TRUNK-to-Core-2
+switchport mode trunk
+switchport trunk native vlan 99
+switchport trunk allowed vlan 30,40,70,99
+exit
+interface FastEthernet0/1
+description FIRE-PC
+switchport mode access
+switchport access vlan 30
+exit
+interface range FastEthernet0/2 - 3
+description TRAFFIC-zone-ports
+switchport mode access
+switchport access vlan 40
+exit
+interface range FastEthernet0/4 - 6
+description NOC-devices
+switchport mode access
+switchport access vlan 70
+exit
+interface vlan 99
+ip address 10.99.2.2 255.255.255.0
+no shutdown
+exit
+ip default-gateway 10.99.2.1
+end
+write memory

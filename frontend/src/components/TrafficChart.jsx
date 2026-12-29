@@ -25,6 +25,7 @@ export default function TrafficChart({ data = [] }) {
             <YAxis />
             <Tooltip />
             <Line
+              isAnimationActive={false}
               type="monotone"
               dataKey="utilization"
               name="Utilization (%)"
@@ -32,6 +33,7 @@ export default function TrafficChart({ data = [] }) {
               strokeWidth={3}
             />
             <Line
+              isAnimationActive={false}
               type="monotone"
               dataKey="latency"
               name="Latency (ms)"
